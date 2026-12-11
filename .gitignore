@@ -1,0 +1,10 @@
+﻿.env
+*.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dbt_odoo_warehouse/target/
+dbt_odoo_warehouse/dbt_packages/
+dbt_odoo_warehouse/logs/
+.DS_Store

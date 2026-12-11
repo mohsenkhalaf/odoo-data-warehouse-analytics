@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: fact_sales_lines
+    columns:
+      - name: line_id
+        tests:
+          - unique
+          - not_null
+      - name: product_key
+        tests:
+          - relationships:
+              to: ref('dim_product')
+              field: product_key
+  - name: dim_product
+    columns:
+      - name: product_key
+        tests:
+          - unique
+          - not_null
+  - name: dim_partner
+    columns:
+      - name: partner_key
+        tests:
+          - unique
+          - not_null

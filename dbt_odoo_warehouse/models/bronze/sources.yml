@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: odoo_bronze
+    schema: bronze
+    tables:
+      - name: res_partner
+      - name: product_product
+      - name: sale_order
+      - name: sale_order_line
+      - name: stock_move
+      - name: account_move

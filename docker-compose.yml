@@ -1,0 +1,83 @@
+version: '3.8'
+
+services:
+  postgres-dwh:
+    image: postgres:17
+    container_name: odoo_postgres_dwh
+    environment:
+      POSTGRES_USER: ${DWH_USER:-dwh_admin}
+      POSTGRES_PASSWORD: ${DWH_PASSWORD:-dwh_secret_password}
+      POSTGRES_DB: ${DWH_DB:-odoo_dwh}
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_dwh_data:/var/lib/postgresql/data
+      - ./postgres_init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DWH_USER:-dwh_admin} -d ${DWH_DB:-odoo_dwh}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  airflow-webserver:
+    build: .
+    container_name: odoo_airflow_webserver
+    depends_on:
+      postgres-dwh:
+        condition: service_healthy
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${DWH_USER:-dwh_admin}:${DWH_PASSWORD:-dwh_secret_password}@postgres-dwh:5432/${DWH_DB:-odoo_dwh}
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+      EXTRACTION_MODE: ${EXTRACTION_MODE:-mock}
+      ODOO_URL: ${ODOO_URL}
+      ODOO_DB: ${ODOO_DB}
+      ODOO_USERNAME: ${ODOO_USERNAME}
+      ODOO_API_KEY: ${ODOO_API_KEY}
+      DWH_HOST: postgres-dwh
+      DWH_PORT: 5432
+      DWH_DB: ${DWH_DB:-odoo_dwh}
+      DWH_USER: ${DWH_USER:-dwh_admin}
+      DWH_PASSWORD: ${DWH_PASSWORD:-dwh_secret_password}
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./ingestion:/opt/airflow/ingestion
+      - ./dbt_odoo_warehouse:/opt/airflow/dbt_odoo_warehouse
+      - ./requirements.txt:/requirements.txt
+    ports:
+      - "8081:8080"
+    command: >
+      bash -c "airflow db migrate &&
+               airflow users create --username admin --firstname Admin --lastname User --role Admin --email admin@example.com --password admin || true &&
+               airflow webserver"
+
+  airflow-scheduler:
+    build: .
+    container_name: odoo_airflow_scheduler
+    depends_on:
+      postgres-dwh:
+        condition: service_healthy
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${DWH_USER:-dwh_admin}:${DWH_PASSWORD:-dwh_secret_password}@postgres-dwh:5432/${DWH_DB:-odoo_dwh}
+      AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+      EXTRACTION_MODE: ${EXTRACTION_MODE:-mock}
+      ODOO_URL: ${ODOO_URL}
+      ODOO_DB: ${ODOO_DB}
+      ODOO_USERNAME: ${ODOO_USERNAME}
+      ODOO_API_KEY: ${ODOO_API_KEY}
+      DWH_HOST: postgres-dwh
+      DWH_PORT: 5432
+      DWH_DB: ${DWH_DB:-odoo_dwh}
+      DWH_USER: ${DWH_USER:-dwh_admin}
+      DWH_PASSWORD: ${DWH_PASSWORD:-dwh_secret_password}
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./ingestion:/opt/airflow/ingestion
+      - ./dbt_odoo_warehouse:/opt/airflow/dbt_odoo_warehouse
+      - ./requirements.txt:/requirements.txt
+    command: >
+      bash -c "airflow scheduler"
+
+volumes:
+  postgres_dwh_data:

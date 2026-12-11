@@ -1,0 +1,12 @@
+odoo_dwh:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DWH_HOST', 'postgres-dwh') }}"
+      port: "{{ env_var('DWH_PORT', '5432') | as_number }}"
+      user: "{{ env_var('DWH_USER', 'dwh_admin') }}"
+      pass: "{{ env_var('DWH_PASSWORD', 'dwh_secret_password') }}"
+      dbname: "{{ env_var('DWH_DB', 'odoo_dwh') }}"
+      schema: public
+      threads: 4

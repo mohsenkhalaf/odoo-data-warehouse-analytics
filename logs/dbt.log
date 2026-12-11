@@ -1,0 +1,76 @@
+[0m16:24:08.990855 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028D08C29AF0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028D06BF2780>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028D0692D460>]}
+
+
+============================== 16:24:08.997838 | f5518448-b339-4778-bc53-428eaee14b73 ==============================
+[0m16:24:08.997838 [info ] [MainThread]: Running with dbt=1.13.0-b1
+[0m16:24:08.997838 [debug] [MainThread]: running dbt with arguments {'maximum_seed_size_mib': '1', 'no_print': 'None', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'version_check': 'True', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'partial_parse': 'True', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'profiles_dir': '.', 'invocation_command': 'dbt run --profiles-dir .', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'logs'}
+[0m16:24:08.997838 [debug] [MainThread]: Tracking: tracking
+[0m16:24:08.997838 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\11\Downloads\odoo-data-warehouse-analytics\odoo-data-warehouse-analytics\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m16:24:08.997838 [debug] [MainThread]: Command `dbt run` failed at 16:24:08.997838 after 0.12 seconds
+[0m16:24:08.997838 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028D06F8AB40>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028D073724E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000028D04D4B950>]}
+[0m16:24:08.997838 [debug] [MainThread]: Flushing usage events
+[0m16:24:09.787428 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:33:00.200029 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C385752390>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C387B2DAF0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C387B2F950>]}
+
+
+============================== 16:33:00.205632 | 477d4463-391f-46cc-ab4c-0122579d775e ==============================
+[0m16:33:00.205632 [info ] [MainThread]: Running with dbt=1.12.7
+[0m16:33:00.207640 [debug] [MainThread]: running dbt with arguments {'maximum_seed_size_mib': '1', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'False', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'use_colors': 'True', 'use_experimental_parser': 'False', 'invocation_command': 'dbt run --profiles-dir . --no-favor-state', 'log_path': 'logs'}
+[0m16:33:00.207640 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\11\Downloads\odoo-data-warehouse-analytics\odoo-data-warehouse-analytics\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m16:33:00.207640 [debug] [MainThread]: Command `dbt run` failed at 16:33:00.207640 after 0.12 seconds
+[0m16:33:00.207640 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C389EC00B0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C387AA5D30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C387AA7500>]}
+[0m16:33:00.207640 [debug] [MainThread]: Flushing usage events
+[0m16:33:00.975021 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:33:04.401635 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000135868E2390>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013588CBFB60>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013588CBFF80>]}
+
+
+============================== 16:33:04.410502 | 5f6d76b6-8c0e-48f7-866d-d78a71fe3894 ==============================
+[0m16:33:04.410502 [info ] [MainThread]: Running with dbt=1.12.7
+[0m16:33:04.410502 [debug] [MainThread]: running dbt with arguments {'maximum_seed_size_mib': '1', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'static_parser': 'True', 'printer_width': '80', 'write_json': 'True', 'empty': 'None', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'hints_enabled': 'True', 'invocation_command': 'dbt test --profiles-dir . --no-favor-state', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'logs'}
+[0m16:33:04.410502 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\11\Downloads\odoo-data-warehouse-analytics\odoo-data-warehouse-analytics\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m16:33:04.410502 [debug] [MainThread]: Command `dbt test` failed at 16:33:04.410502 after 0.11 seconds
+[0m16:33:04.410502 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000135890F3E00>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x0000013589347380>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x00000135868E2390>]}
+[0m16:33:04.410502 [debug] [MainThread]: Flushing usage events
+[0m16:33:05.110375 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:34:16.735506 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C0522864E0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C0571EE990>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C0571EE870>]}
+
+
+============================== 16:34:16.735506 | fe36b04d-2e1c-4120-a76f-a96a2b44bd12 ==============================
+[0m16:34:16.735506 [info ] [MainThread]: Running with dbt=1.12.7
+[0m16:34:16.735506 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'no_print': 'None', 'static_parser': 'True', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'printer_width': '80', 'write_json': 'True', 'empty': 'False', 'log_cache_events': 'False', 'introspect': 'True', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'use_colors': 'True', 'hints_enabled': 'True', 'invocation_command': 'dbt run --profiles-dir .', 'use_experimental_parser': 'False', 'indirect_selection': 'eager', 'log_path': 'logs'}
+[0m16:34:16.735506 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\11\Downloads\odoo-data-warehouse-analytics\odoo-data-warehouse-analytics\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m16:34:16.735506 [debug] [MainThread]: Command `dbt run` failed at 16:34:16.735506 after 0.10 seconds
+[0m16:34:16.741333 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C0570F0650>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C0571A6B10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002C054EE2FC0>]}
+[0m16:34:16.741333 [debug] [MainThread]: Flushing usage events
+[0m16:34:17.471802 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m16:34:19.615067 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B38CA86420>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B38F798590>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B38F798140>]}
+
+
+============================== 16:34:19.619334 | 84b63de0-0c56-47de-9fa1-080610e74dca ==============================
+[0m16:34:19.619334 [info ] [MainThread]: Running with dbt=1.12.7
+[0m16:34:19.620330 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'maximum_seed_size_mib': '1', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'version_check': 'True', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'log_format': 'default', 'debug': 'False', 'fail_fast': 'False', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'invocation_command': 'dbt test --profiles-dir .', 'hints_enabled': 'True', 'indirect_selection': 'eager', 'use_experimental_parser': 'False', 'use_colors': 'True', 'log_path': 'logs'}
+[0m16:34:19.620330 [error] [MainThread]: [[31mERROR[0m]: Encountered an error:
+Runtime Error
+  No dbt_project.yml found at expected path C:\Users\11\Downloads\odoo-data-warehouse-analytics\odoo-data-warehouse-analytics\dbt_project.yml
+  Verify that each entry within packages.yml (and their transitive dependencies) contains a file named dbt_project.yml
+  
+[0m16:34:19.621329 [debug] [MainThread]: Command `dbt test` failed at 16:34:19.621329 after 0.12 seconds
+[0m16:34:19.621329 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B38CA86420>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B38FE08A10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000002B3919B5A60>]}
+[0m16:34:19.621329 [debug] [MainThread]: Flushing usage events
+[0m16:34:20.315607 [debug] [MainThread]: An error was encountered while trying to flush usage events
