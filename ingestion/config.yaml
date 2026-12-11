@@ -17,3 +17,15 @@ models:
   account_move:
     odoo_model: account.move
     fields: [id, name, partner_id, move_type, invoice_date, invoice_date_due, state, payment_state, amount_total, amount_residual, write_date]
+  account_account:
+    odoo_model: account.account
+    fields: [id, code, name, account_type, write_date]
+  account_move_line:
+    odoo_model: account.move.line
+    fields: [id, move_id, account_id, partner_id, date, debit, credit, write_date]
+  purchase_order:
+    odoo_model: purchase.order
+    fields: [id, name, partner_id, date_order, state, amount_untaxed, amount_tax, amount_total, write_date]
+  purchase_order_line:
+    odoo_model: purchase.order.line
+    fields: [id, order_id, product_id, product_qty, price_unit, price_subtotal, write_date]
