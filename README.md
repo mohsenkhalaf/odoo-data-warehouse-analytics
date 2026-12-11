@@ -1,0 +1,1 @@
+# odoo-data-warehouse-analytics
