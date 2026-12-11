@@ -22,11 +22,11 @@
 
 ## Project at a Glance
 
-**Odoo ERP to Data Warehouse Analytics** is an end-to-end data engineering platform that extracts operational ERP records (Sales, Inventory, Purchasing, and Accounting) from **Odoo**, loads them into a centralized **PostgreSQL** data warehouse, transforms and validates them through **dbt** using the Medallion Architecture (`Bronze → Silver → Gold`), orchestrates pipelines with **Apache Airflow**, and delivers executive analytics in **Microsoft Power BI**.
+**Odoo ERP to Data Warehouse Analytics** is an end-to-end data engineering platform that extracts operational ERP data (Sales, Inventory, Purchasing, and Accounting) from **Odoo**, loads it into a centralized **PostgreSQL** data warehouse, transforms and validates it with **dbt** following the Medallion Architecture (`Bronze → Silver → Gold`), orchestrates runs with **Apache Airflow**, and serves executive insights in **Microsoft Power BI**.
 
-The architecture deliberately uses **two ingestion patterns**:
-* **Full / Reference Ingestion:** Scheduled Python ingestion tasks retrieve master data and reference dimensions (products, customers, warehouses, chart of accounts) and load them into PostgreSQL `bronze`.
-* **Incremental / Transactional Ingestion:** Watermark-based extraction pulls newly created or updated transactional records (`write_date`) from Odoo without overloading the production ERP database.
+The pipeline uses **two ingestion patterns**:
+* **Full / Reference Ingestion:** Scheduled Python ingestion tasks fetch master and reference entities (such as products, customers, warehouses, and chart of accounts) and load them into PostgreSQL `bronze`.
+* **Incremental / Transactional Ingestion:** Incremental extraction pulls newly created or updated transactional records (`write_date`) from Odoo without burdening the operational ERP database.
 
 ---
 
@@ -52,7 +52,7 @@ flowchart LR
 
     subgraph ORCH["4. Orchestration & Quality"]
         AF["🌬️ Apache Airflow<br/>DAG Scheduling & Retries"]
-        DBT["🧱 dbt Core<br/>Transformations & Data Tests"]
+        DBT["🧱 dbt Core<br/>SQL Models & Data Tests"]
     end
 
     subgraph BI["5. Analytics & BI"]
@@ -65,3 +65,86 @@ flowchart LR
     AF -.->|Triggers| PY
     AF -.->|Triggers| DBT
     DBT -.->|Transforms & Tests| DWH
+```
+
+---
+
+## ⚠️ Business Problem
+
+* **Slow ERP Reporting on Large Data:** Running heavy analytical aggregations directly on transactional Odoo tables degrades live ERP performance.
+* **Lack of Historical Snapshots:** Operational ERP tables reflect current states rather than clean historical audit and margin trends.
+* **Fragmented Business Views:** Sales orders, stock moves, and accounting entries require unified dimensional modeling (`Fact` & `Dimension` tables) for executive reporting.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Source System** | Odoo ERP | Operational Sales, Inventory, Purchase & Accounting records |
+| **Ingestion** | Python (`xmlrpc.client`, `pandas`, `psycopg2`) | Full and incremental extraction & loading scripts |
+| **Data Warehouse** | PostgreSQL | Multi-schema analytical warehouse (`bronze`, `silver`, `gold`) |
+| **Transformation** | dbt Core | Modular SQL transformations, lineage & data quality tests |
+| **Orchestration** | Apache Airflow | DAG scheduling, retries, logging & monitoring |
+| **Containerization** | Docker & Docker Compose | Isolated, reproducible multi-container runtime |
+| **BI & Analytics** | Microsoft Power BI | Executive dashboards & KPI reporting |
+
+---
+
+## 📂 Repository Structure
+
+```text
+odoo-data-warehouse-analytics/
+├── airflow/
+│   └── dags/                  # Airflow DAG definitions for scheduling ELT workflows
+├── dbt_odoo_warehouse/        # dbt project (silver models, gold marts, schema tests)
+├── ingestion/                 # Python extractors & loaders for Odoo models
+├── postgres_init/             # Warehouse database & schema initialization scripts
+├── logs/                      # Pipeline & Airflow execution logs
+├── docker-compose.yml         # Multi-container orchestration setup
+├── Dockerfile                 # Custom container image definition
+├── requirements.txt           # Python dependencies
+└── README.md                  # Project documentation
+```
+
+---
+
+## 🚀 Getting Started
+
+### 1. Prerequisites
+* **Docker** and **Docker Compose** installed
+* Access credentials for an **Odoo** instance (`URL`, `Database`, `Username`, `API Key / Password`)
+
+### 2. Environment Configuration
+Create a `.env` file in the project root directory (ignored by Git via `.gitignore`):
+
+```env
+ODOO_URL=[https://your-odoo-instance.com](https://your-odoo-instance.com)
+ODOO_DB=your_odoo_db
+ODOO_USERNAME=your_username
+ODOO_PASSWORD=your_api_key_or_password
+
+POSTGRES_USER=airflow
+POSTGRES_PASSWORD=airflow
+POSTGRES_DB=odoo_dw
+POSTGRES_HOST=postgres
+POSTGRES_PORT=5432
+```
+
+### 3. Build, Start & Run
+```bash
+# 1. Start containers
+docker-compose up -d --build
+
+# 2. Run dbt models and tests
+docker-compose exec airflow-webserver dbt run --project-dir /opt/airflow/dbt_odoo_warehouse
+docker-compose exec airflow-webserver dbt test --project-dir /opt/airflow/dbt_odoo_warehouse
+```
+
+---
+
+## 👤 Author
+
+**Mohsen Khalaf Mohamed**  
+*Odoo Functional Consultant & Data Engineer*  
+* GitHub: [@mohsenkhalaf](https://github.com/mohsenkhalaf)
