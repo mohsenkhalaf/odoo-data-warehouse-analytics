@@ -1,26 +1,91 @@
 version: 2
 
 models:
-  - name: fact_sales_lines
+  - name: dim_date
     columns:
-      - name: line_id
-        tests:
-          - unique
-          - not_null
-      - name: product_key
-        tests:
-          - relationships:
-              to: ref('dim_product')
-              field: product_key
+      - name: date_key
+        tests: [unique, not_null]
+
   - name: dim_product
     columns:
       - name: product_key
-        tests:
-          - unique
-          - not_null
+        tests: [unique, not_null]
+
   - name: dim_partner
     columns:
       - name: partner_key
+        tests: [unique, not_null]
+
+  - name: dim_account
+    columns:
+      - name: account_key
+        tests: [unique, not_null]
+      - name: pl_group
         tests:
-          - unique
-          - not_null
+          - accepted_values:
+              values: ['Revenue', 'COGS', 'Operating Expense', 'Balance Sheet', 'Off Balance', 'Other']
+
+  - name: fact_sales_lines
+    columns:
+      - name: line_id
+        tests: [unique, not_null]
+      - name: order_date_key
+        tests:
+          - relationships: {to: ref('dim_date'), field: date_key}
+      - name: partner_key
+        tests:
+          - relationships: {to: ref('dim_partner'), field: partner_key}
+      - name: product_key
+        tests:
+          - relationships: {to: ref('dim_product'), field: product_key}
+
+  - name: fact_purchase_lines
+    columns:
+      - name: line_id
+        tests: [unique, not_null]
+      - name: order_date_key
+        tests:
+          - relationships: {to: ref('dim_date'), field: date_key}
+      - name: product_key
+        tests:
+          - relationships: {to: ref('dim_product'), field: product_key}
+      - name: vendor_key
+        tests:
+          - relationships: {to: ref('dim_partner'), field: partner_key}
+
+  - name: fact_gl_lines
+    columns:
+      - name: line_id
+        tests: [unique, not_null]
+      - name: entry_date_key
+        tests:
+          - relationships: {to: ref('dim_date'), field: date_key}
+      - name: account_key
+        tests:
+          - relationships: {to: ref('dim_account'), field: account_key}
+      - name: partner_key
+        tests:
+          - relationships: {to: ref('dim_partner'), field: partner_key}
+
+  - name: fact_inventory_moves
+    columns:
+      - name: move_id
+        tests: [unique, not_null]
+      - name: move_date_key
+        tests:
+          - relationships: {to: ref('dim_date'), field: date_key}
+      - name: product_key
+        tests:
+          - relationships: {to: ref('dim_product'), field: product_key}
+
+  - name: fact_ar_aging_snapshot
+    columns:
+      - name: invoice_id
+        tests: [unique, not_null]
+      - name: partner_key
+        tests:
+          - relationships: {to: ref('dim_partner'), field: partner_key}
+      - name: aging_bucket
+        tests:
+          - accepted_values:
+              values: ['Paid', 'No Due Date', 'Current', '1-30 Days', '31-60 Days', '61-90 Days', '90+ Days']
