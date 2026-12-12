@@ -4,6 +4,6 @@ SELECT
     email,
     city,
     country_id_name AS country,
-    CASE WHEN customer_rank > 0 THEN TRUE ELSE FALSE END AS is_customer,
-    CASE WHEN supplier_rank > 0 THEN TRUE ELSE FALSE END AS is_vendor
+    COALESCE(customer_rank, 0) > 0 AS is_customer,
+    COALESCE(supplier_rank, 0) > 0 AS is_vendor
 FROM {{ source('odoo_bronze', 'res_partner') }}
